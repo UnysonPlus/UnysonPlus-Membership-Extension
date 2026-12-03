@@ -415,7 +415,7 @@ class FW_Membership_App {
 
 		$module = array( 'payments' => 'payments', 'coupons' => 'coupons', 'reports' => 'analytics' );
 		$reg    = FW_Membership_Modules::registry();
-		$name   = isset( $module[ $view ], $reg[ $module[ $view ] ] ) ? $reg[ $module[ $view ] ][0] : ( $item ? $item['label'] : '' );
+		$name   = isset( $module[ $view ], $reg[ $module[ $view ] ] ) ? $reg[ $module[ $view ] ]['label'] : ( $item ? $item['label'] : '' );
 		self::empty_state(
 			$item ? $item['icon'] : 'dashicons-admin-plugins',
 			sprintf( __( '%s is switched off', 'fw' ), $item ? $item['label'] : '' ),

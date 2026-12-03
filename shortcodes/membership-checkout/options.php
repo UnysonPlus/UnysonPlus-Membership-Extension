@@ -20,6 +20,12 @@ $options = array(
 						'label' => __( 'Button for a free plan', 'fw' ),
 						'value' => __( 'Join for free', 'fw' ),
 					),
+					'help_text'     => array(
+						'type'  => 'textarea',
+						'label' => __( 'Note under the pay button', 'fw' ),
+						'desc'  => __( 'For buyers who hesitate, e.g. Questions first? Message us on WhatsApp, we reply within the hour. Links (a href), bold and italics are allowed. Empty = no note.', 'fw' ),
+						'value' => '',
+					),
 					'thanks_text'   => array(
 						'type'  => 'textarea',
 						'label' => __( 'After a successful payment', 'fw' ),

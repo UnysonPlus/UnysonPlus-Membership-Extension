@@ -14,6 +14,15 @@ $manifest['description'] = __(
 /**
  * Changelog ----------------------------------------------------------------
  *
+ * 1.0.36 - Checkout: the password is optional for every plan, monthly ones included. The
+ *         account is still made at payment and WordPress emails a link to set a password,
+ *         which is how a subscriber later logs in to manage or cancel; asking for one right
+ *         before payment was a step where buyers dropped off. A site that wants it required
+ *         returns false from unysonplus_membership_checkout_password_optional. New option on
+ *         the Checkout element, "Note under the pay button" (help_text): a short line with
+ *         links, bold or italics under the button, e.g. a WhatsApp link for buyers with a
+ *         question before they pay.
+ *
  * 1.0.35 - A new install starts on the shared Payments system: the first time the payment
  *         settings are opened on a site with no provider set up and no payment taken,
  *         Payments is switched on and chosen (FW_Membership_Gateways::maybe_default_engine();
@@ -345,7 +354,7 @@ $manifest['description'] = __(
  *         expires memberships whose end date has passed.
  */
 
-$manifest['version']    = '1.0.35';
+$manifest['version']    = '1.0.38';
 $manifest['display']    = true;
 $manifest['standalone'] = true;
 $manifest['thumbnail']  = 'thumbnail.svg';

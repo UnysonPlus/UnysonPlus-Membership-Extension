@@ -148,7 +148,7 @@ class FW_Membership_Checkout {
 			if ( email_exists( $email ) ) {
 				return new WP_Error( 'fw_mbr_exists', __( 'An account with this email already exists. Please log in first, then come back to this page.', 'fw' ) );
 			}
-			// One-time purchases may leave the password empty: the account is still made (the
+			// The buyer may leave the password empty: the account is still made (the
 			// payment and receipt belong to it) and WordPress emails a link to set a password.
 			$emailed = '' === $pass && self::password_optional( $price );
 			if ( $emailed ) {
@@ -214,17 +214,18 @@ class FW_Membership_Checkout {
 	 * @return string An unused username from the email's local part.
 	 */
 	/**
-	 * May a logged-out buyer leave the password empty? Yes for a one-time price (once,
-	 * lifetime, free) and for a gift, which is paid once; no for a repeating price, whose
-	 * buyer logs in to manage or cancel it. Filter: unysonplus_membership_checkout_password_optional.
+	 * May a logged-out buyer leave the password empty? Yes, for every price: the account is
+	 * still made when they pay, and WordPress emails a link to set a password, which is how a
+	 * subscriber later logs in to manage or cancel. Asking for a password right before payment
+	 * only adds a step where buyers drop off. A site that wants it required returns false from
+	 * the filter unysonplus_membership_checkout_password_optional.
 	 *
 	 * @param array $price
 	 *
 	 * @return bool
 	 */
 	public static function password_optional( array $price ) {
-		$optional = ! FW_Membership_Payments::is_recurring( $price ) || ! empty( $_REQUEST['gift'] ); // phpcs:ignore WordPress.Security.NonceVerification -- read-only.
-		return (bool) apply_filters( 'unysonplus_membership_checkout_password_optional', $optional, $price );
+		return (bool) apply_filters( 'unysonplus_membership_checkout_password_optional', true, $price );
 	}
 
 	public static function username( $email ) {

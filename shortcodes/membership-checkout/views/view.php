@@ -77,7 +77,13 @@ list( $plan, $price ) = FW_Membership_Checkout::requested();
 if ( ! $plan || ! $price ) {
 	echo '<p>' . esc_html( $t( 'no_plan_text', __( 'Choose a plan to get started.', 'fw' ) ) );
 	if ( ! empty( $atts['plans_link'] ) ) {
-		echo ' <a href="' . esc_url( $atts['plans_link'] ) . '">' . esc_html__( 'See the plans', 'fw' ) . '</a>';
+		// A relative address ("plans/", "../plans/") is read from the site's root: esc_url() would otherwise
+		// turn it into "http://../plans/", a link to nowhere.
+		$plans_link = trim( (string) $atts['plans_link'] );
+		if ( ! preg_match( '~^([a-z][a-z0-9+.-]*:|/|#|\?)~i', $plans_link ) ) {
+			$plans_link = home_url( '/' . preg_replace( '~^(\./|\.\./)+~', '', $plans_link ) );
+		}
+		echo ' <a href="' . esc_url( $plans_link ) . '">' . esc_html__( 'See the plans', 'fw' ) . '</a>';
 	}
 	echo '</p></div>';
 	return;
@@ -333,7 +339,7 @@ $replacing = FW_Membership_Checkout::replacing( $plan );
 					<p class="fw-mbr-form__row">
 						<label for="fw-mbr-co-pass"><?php esc_html_e( 'Choose a password (optional)', 'fw' ); ?></label>
 						<input type="password" id="fw-mbr-co-pass" name="password" autocomplete="new-password" minlength="8" aria-describedby="fw-mbr-co-pass-hint" />
-						<small id="fw-mbr-co-pass-hint"><?php esc_html_e( 'Leave it empty and we will email you a link to set one, so you can see your receipt later.', 'fw' ); ?></small>
+						<small id="fw-mbr-co-pass-hint"><?php echo esc_html( FW_Membership_Payments::is_recurring( $price ) ? __( 'Leave it empty and we will email you a link to set one, so you can manage or cancel your plan later.', 'fw' ) : __( 'Leave it empty and we will email you a link to set one, so you can see your receipt later.', 'fw' ) ); ?></small>
 					</p>
 				<?php else : ?>
 					<p class="fw-mbr-form__row">
@@ -373,6 +379,12 @@ $replacing = FW_Membership_Checkout::replacing( $plan );
 			<p class="fw-mbr-form__actions">
 				<button type="submit" class="<?php echo esc_attr( FW_Membership_Settings::button_class() ); ?>"><?php echo esc_html( $free ? $t( 'free_text', __( 'Join for free', 'fw' ) ) : $t( 'button_text', __( 'Continue to payment', 'fw' ) ) ); ?></button>
 			</p>
+			<?php
+			$help = trim( (string) $t( 'help_text', '' ) );
+			if ( '' !== $help ) :
+				?>
+				<p class="fw-mbr-checkout__help"><?php echo wp_kses( $help, array( 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ), 'strong' => array(), 'em' => array(), 'br' => array() ) ); ?></p>
+			<?php endif; ?>
 		</form>
 	<?php endif; ?>
 </div>
